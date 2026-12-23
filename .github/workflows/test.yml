@@ -18,7 +18,7 @@ permissions: {}
 
 jobs:
   paths-filter:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       hasChanges: ${{ steps.filter.outputs.ag2 == 'true' || steps.filter.outputs.test == 'true' || steps.filter.outputs.workflows == 'true' || steps.filter.outputs.setup == 'true' }}
     steps:
@@ -41,7 +41,7 @@ jobs:
   test-ubuntu:
     needs: paths-filter
     if: needs.paths-filter.outputs.hasChanges == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
@@ -141,7 +141,7 @@ jobs:
 
   coverage-combine:
     needs: [test-ubuntu, test-macos, test-windows]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -174,7 +174,7 @@ jobs:
 
   build-check:
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [test-ubuntu, test-macos, test-windows, coverage-combine]
     steps:
       - name: Get Date
