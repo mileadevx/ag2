@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   check-broken-link:
     name: Check mkdocs for broken links
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Checkout repository
