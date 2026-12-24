@@ -225,7 +225,7 @@ dev = [
     { include-group = "types" },
     { include-group = "docs" },
     "prek==0.4.8",
-    "uv==0.11.26",
+    "uv==0.13.4",
 ]
 
 [tool.pytest.ini_options]
