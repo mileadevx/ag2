@@ -17,9 +17,9 @@ jobs:
   deploy:
     strategy:
       matrix:
-        os: ['self-hosted']
+        os: ['ubuntu-latest']
         python-version: ["3.10"]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     environment: package
     steps:
       - name: Checkout

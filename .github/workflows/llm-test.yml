@@ -17,9 +17,9 @@ jobs:
       matrix:
         llm: ["openai", "gemini", "anthropic", "zai"]
         python-version: ["3.10"]
-        os: [self-hosted]
+        os: [ubuntu-latest]
       fail-fast: false
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     environment: openai1
     steps:
       - name: Get User Permission
@@ -82,9 +82,9 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.10"]
-        os: [self-hosted]
+        os: [ubuntu-latest]
       fail-fast: false
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     environment: openai1
     steps:
       - name: Get User Permission
@@ -139,7 +139,7 @@ jobs:
 
   coverage-combine:
     needs: [test, test-mixed-provider]
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
