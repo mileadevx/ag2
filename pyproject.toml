@@ -190,7 +190,7 @@ docs = [
     "watchdog>=4.0,<7",                # DiskKnowledgeStore (ag2.knowledge) — additional dependency
     "websockets>=14.0,<17",            # WsLink (ag2.network) — additional dependency
     "ag2[tavily,ddgs,perplexity]",     # Search tools are exposed by optional search modules
-    "mkdocs-material==9.7.6",
+    "mkdocs-material==9.7.7",
     "mkdocs-literate-nav==0.6.3",
     "mdx-include==1.4.2",
     # ToDo: currently problematic and cannot be upgraded
